@@ -1,0 +1,42 @@
+{
+  "name": "campusfest-growth-center",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CampusFest Growth Center - attendee growth dashboard, campaign manager and AI growth copilot",
+  "scripts": {
+    "dev": "tsx watch --clear-screen=false --exclude ./data --exclude ./src server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "build:vercel": "npm run build && node scripts/build-vercel.mjs",
+    "start": "NODE_ENV=production tsx server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsx scripts/selftest.ts",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@supabase/supabase-js": "2.118.0",
+    "express": "4.22.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "recharts": "2.15.1",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/express": "4.17.21",
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "esbuild": "0.23.1",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2",
+    "typescript-eslint": "8.72.2",
+    "vite": "6.0.7"
+  }
+}
